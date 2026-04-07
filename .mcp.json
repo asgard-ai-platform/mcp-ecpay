@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ecpay": {
+      "command": "python",
+      "args": [
+        "mcp_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": ".",
+        "ECPAY_ENV": "stage",
+        "ECPAY_MERCHANT_ID": "",
+        "ECPAY_HASH_KEY": "",
+        "ECPAY_HASH_IV": "",
+        "ECPAY_PLATFORM_ID": ""
+      }
+    }
+  }
+}
