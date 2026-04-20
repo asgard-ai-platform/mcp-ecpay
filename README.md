@@ -17,6 +17,27 @@ pip install -e ".[dev]"
 cp .env.example .env
 ```
 
+### Staging test credentials
+
+This repo now includes a committed `.env.test` with ECPay staging credentials for smoke tests.
+
+Use it like this:
+
+```bash
+cp .env.test .env
+```
+
+If you need to keep your own local `.env`, you can also temporarily swap it in:
+
+```bash
+cp .env .env.local.backup
+cp .env.test .env
+# run tests
+mv .env.local.backup .env
+```
+
+The committed `.env.test` is intended for staging verification only. Do not use it for production.
+
 Required env:
 
 - `ECPAY_MERCHANT_ID`
@@ -30,6 +51,7 @@ Optional env:
 - `ECPAY_HTTP_TIMEOUT_SECONDS`
 - `ECPAY_RETRY_COUNT`
 - `ECPAY_RETRY_BACKOFF_SECONDS`
+- `ECPAY_TEST_MERCHANT_TRADE_NO` (used by `scripts/auth/test_connection.py`)
 
 ## Tool
 
@@ -53,7 +75,14 @@ Output:
 Run in strict order:
 
 ```bash
+cp .env.test .env
 python scripts/auth/test_connection.py
-python tests/test_all_tools.py
+PYTHONPATH=. pytest -q
 python mcp_server.py
 ```
+
+Expected staging smoke-test result:
+
+- `scripts/auth/test_connection.py` should return HTTP `200`
+- `query_trade_info` should return a parsed response dict instead of `500`
+- `PYTHONPATH=. pytest -q` should pass
