@@ -1,7 +1,7 @@
 # MCP 綠界 QueryTradeInfo
 
-[![PyPI version](https://img.shields.io/pypi/v/mcp-ecpay)](https://pypi.org/project/mcp-ecpay/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-ecpay)](https://pypi.org/project/mcp-ecpay/)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-ecpay)](https://github.com/asgard-ai-platform/mcp-ecpay/stargazers)
