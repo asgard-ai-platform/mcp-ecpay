@@ -1,18 +1,18 @@
-# MCP ECPay QueryTradeInfo
+# MCP ECPay
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![PyPI version](https://img.shields.io/pypi/v/mcp-ecpay)](https://pypi.org/project/mcp-ecpay/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-ecpay)](https://pypi.org/project/mcp-ecpay/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-ecpay)](https://github.com/asgard-ai-platform/mcp-ecpay/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-ecpay)](https://github.com/asgard-ai-platform/mcp-ecpay/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-ecpay)](https://github.com/asgard-ai-platform/mcp-ecpay/commits/main)
-
-An MCP server for **ECPay QueryTradeInfo** (`/Cashier/QueryTradeInfo/V5`), exposing signed trade-status lookups over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Features
+An MCP server for **ECPay QueryTradeInfo** (`/Cashier/QueryTradeInfo/V5`), exposing signed trade-status lookups over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+
+## What This Does
 
 - **One MCP tool** — query a trade by `MerchantTradeNo`
 - **stdio JSON-RPC 2.0** — standard MCP transport protocol
@@ -21,37 +21,29 @@ An MCP server for **ECPay QueryTradeInfo** (`/Cashier/QueryTradeInfo/V5`), expos
 - **Stage / production switch** — controlled by `ECPAY_ENV`
 - **Live connection check plus mocked tests** — smoke test the real ECPay endpoint, keep unit tests deterministic
 
-## Available Tools
+## Quick Start
 
-| Tool | Description |
-|---|---|
-| `query_trade_info` | Query ECPay order status by `merchant_trade_no`. Accepts optional `timestamp`, optional `platform_id`, and `verify_response_checkmac`. Returns `request`, `response`, and `verification` blocks. |
-
-## Requirements
+### Requirements
 
 - Python `3.10+`
 - One of: `uv` (recommended), `pip`, or a virtualenv workflow
 - ECPay credentials for the target environment (`ECPAY_MERCHANT_ID`, `ECPAY_HASH_KEY`, `ECPAY_HASH_IV`)
 
-## Installation
+### Install
 
-### Option 1 — `uvx` (no install, runs on demand)
-
-```bash
-uvx mcp-ecpay
-```
-
-### Option 2 — `pip` / editable install
+`mcp-ecpay` is not published on PyPI yet, so install it from GitHub:
 
 ```bash
-pip install mcp-ecpay
-# or from source
-pip install -e ".[dev]"
+pip install git+https://github.com/asgard-ai-platform/mcp-ecpay.git
 ```
 
-After install, the `mcp-ecpay` console script is available.
+After install, the `mcp-ecpay` console script is available. Or run on demand without installing:
 
-### Option 3 — From source
+```bash
+uvx --from git+https://github.com/asgard-ai-platform/mcp-ecpay.git mcp-ecpay
+```
+
+Or from source:
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-ecpay.git
@@ -63,36 +55,17 @@ cp .env.example .env
 python mcp_server.py
 ```
 
-## Usage
+Get your merchant ID, HashKey and HashIV from the ECPay merchant admin for the target environment (stage and production credentials differ).
 
-The server speaks MCP over stdio. Add it to your client of choice:
+### Use with Claude Code
 
-### Claude Desktop
+Add the server via the Claude CLI:
 
-`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
-or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
-
-```json
-{
-  "mcpServers": {
-    "ecpay": {
-      "command": "uvx",
-      "args": ["mcp-ecpay"],
-      "env": {
-        "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv",
-        "ECPAY_PLATFORM_ID": ""
-      }
-    }
-  }
-}
+```bash
+claude mcp add --transport stdio ecpay -e ECPAY_ENV=stage -e ECPAY_MERCHANT_ID=your-merchant-id -e ECPAY_HASH_KEY=your-hash-key -e ECPAY_HASH_IV=your-hash-iv -- mcp-ecpay
 ```
 
-### Claude Code
-
-Add to your project's `.mcp.json`:
+Or, from a source checkout, add to your project's `.mcp.json`:
 
 ```json
 {
@@ -104,9 +77,9 @@ Add to your project's `.mcp.json`:
       "env": {
         "PYTHONPATH": ".",
         "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv",
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv",
         "ECPAY_PLATFORM_ID": ""
       }
     }
@@ -114,7 +87,30 @@ Add to your project's `.mcp.json`:
 }
 ```
 
-### Cursor
+### Use with Claude Desktop
+
+`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
+or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "ecpay": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "env": {
+        "ECPAY_ENV": "stage",
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv",
+        "ECPAY_PLATFORM_ID": ""
+      }
+    }
+  }
+}
+```
+
+### Use with Cursor
 
 `~/.cursor/mcp.json`:
 
@@ -123,12 +119,12 @@ Add to your project's `.mcp.json`:
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["mcp-ecpay"],
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv"
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv"
       }
     }
   }
@@ -150,6 +146,12 @@ Add to your project's `.mcp.json`:
 | `ECPAY_TEST_MERCHANT_TRADE_NO` | Test trade number used by `scripts/auth/test_connection.py`. |
 
 MCP servers are launched by the MCP client, not by your shell — exporting a variable in `~/.zshrc` or `~/.bashrc` **will not** reach the server. Set variables in the client config's `env` block and restart the client after editing.
+
+## Tools (1)
+
+| Tool | Description |
+|---|---|
+| `query_trade_info` | Query ECPay order status by `merchant_trade_no`. Accepts optional `timestamp`, optional `platform_id`, and `verify_response_checkmac`. Returns `request`, `response`, and `verification` blocks. |
 
 ## Example Tool Usage
 
@@ -235,10 +237,6 @@ python mcp_server.py
 
 See `tests/test_all_tools.py` for the mocked smoke test and `scripts/auth/test_connection.py` for the live endpoint probe.
 
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
 ## ECPay Integration Notes & Disclaimer
 
 This project targets **ECPay's authenticated QueryTradeInfo API**. It is not a public anonymous endpoint.
@@ -246,3 +244,7 @@ This project targets **ECPay's authenticated QueryTradeInfo API**. It is not a p
 > **Please note:** Stage and production credentials differ, and `CheckMacValue` must be generated with the exact merchant-specific `HashKey` / `HashIV` pair assigned to your account. Treat the examples in this README as integration illustrations, not universal merchant values.
 
 A successful smoke test proves that your credentials and signature logic are wired correctly for QueryTradeInfo, but it does not imply that other ECPay APIs or merchant features are configured for the same account.
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
