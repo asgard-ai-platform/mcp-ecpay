@@ -7,7 +7,23 @@ name = "mcp-ecpay"
 version = "0.1.0"
 description = "MCP server for ECPay QueryTradeInfo API."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.10"
+authors = [
+  { name = "Asgard AI Platform" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Office/Business",
+  "Topic :: Office/Business :: Financial :: Point-Of-Sale",
+]
 dependencies = [
   "mcp>=1.0.0",
   "pydantic>=2.0.0",
