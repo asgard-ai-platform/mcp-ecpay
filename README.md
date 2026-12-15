@@ -31,16 +31,16 @@ An MCP server for **ECPay QueryTradeInfo** (`/Cashier/QueryTradeInfo/V5`), expos
 
 ### Install
 
-`mcp-ecpay` is not published on PyPI yet, so install it from GitHub:
+Install from PyPI:
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-ecpay.git
+pip install mcp-ecpay
 ```
 
 After install, the `mcp-ecpay` console script is available. Or run on demand without installing:
 
 ```bash
-uvx --from git+https://github.com/asgard-ai-platform/mcp-ecpay.git mcp-ecpay
+uvx mcp-ecpay
 ```
 
 Or from source:
@@ -97,7 +97,7 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "args": ["mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
         "ECPAY_MERCHANT_ID": "your-merchant-id",
@@ -119,7 +119,7 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "args": ["mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
         "ECPAY_MERCHANT_ID": "your-merchant-id",
