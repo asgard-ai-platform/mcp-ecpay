@@ -31,16 +31,16 @@
 
 ### 安裝
 
-`mcp-ecpay` 尚未發布到 PyPI，請由 GitHub 安裝：
+從 PyPI 安裝：
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-ecpay.git
+pip install mcp-ecpay
 ```
 
 安裝後即可使用 `mcp-ecpay` 指令。也可以不安裝，直接按需執行：
 
 ```bash
-uvx --from git+https://github.com/asgard-ai-platform/mcp-ecpay.git mcp-ecpay
+uvx mcp-ecpay
 ```
 
 或由原始碼安裝：
@@ -97,7 +97,7 @@ claude mcp add --transport stdio ecpay -e ECPAY_ENV=stage -e ECPAY_MERCHANT_ID=y
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "args": ["mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
         "ECPAY_MERCHANT_ID": "your-merchant-id",
@@ -119,7 +119,7 @@ claude mcp add --transport stdio ecpay -e ECPAY_ENV=stage -e ECPAY_MERCHANT_ID=y
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "args": ["mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
         "ECPAY_MERCHANT_ID": "your-merchant-id",
