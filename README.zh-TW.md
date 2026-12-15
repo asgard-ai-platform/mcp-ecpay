@@ -21,37 +21,29 @@
 - **stage / prod 切換** — 由 `ECPAY_ENV` 控制
 - **即時連線檢查 + mocked tests** — 可打真實 ECPay endpoint 驗證，也可離線測試
 
-## 可用工具
+## 快速開始
 
-| 工具 | 說明 |
-|---|---|
-| `query_trade_info` | 依 `merchant_trade_no` 查詢綠界交易狀態。可選 `timestamp`、`platform_id` 與 `verify_response_checkmac`。回傳 `request`、`response`、`verification` 三段資訊。 |
-
-## 環境需求
+### 環境需求
 
 - Python `3.10+`
-- `uv`（建議）、`pip` 或 virtualenv workflow 皆可
-- 目標環境所需的綠界商店參數（`ECPAY_MERCHANT_ID`、`ECPAY_HASH_KEY`、`ECPAY_HASH_IV`）
+- `uv`（建議）、`pip` 或 virtualenv 工作流程擇一
+- 目標環境所需的綠界商店憑證（`ECPAY_MERCHANT_ID`、`ECPAY_HASH_KEY`、`ECPAY_HASH_IV`）
 
-## 安裝
+### 安裝
 
-### 方式 1 — `uvx`（不安裝，按需執行）
-
-```bash
-uvx mcp-ecpay
-```
-
-### 方式 2 — `pip` / editable install
+`mcp-ecpay` 尚未發布到 PyPI，請由 GitHub 安裝：
 
 ```bash
-pip install mcp-ecpay
-# 或從原始碼
-pip install -e ".[dev]"
+pip install git+https://github.com/asgard-ai-platform/mcp-ecpay.git
 ```
 
-安裝後可直接使用 `mcp-ecpay` 指令。
+安裝後即可使用 `mcp-ecpay` 指令。也可以不安裝，直接按需執行：
 
-### 方式 3 — 由原始碼安裝
+```bash
+uvx --from git+https://github.com/asgard-ai-platform/mcp-ecpay.git mcp-ecpay
+```
+
+或由原始碼安裝：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-ecpay.git
@@ -63,36 +55,17 @@ cp .env.example .env
 python mcp_server.py
 ```
 
-## 使用方式
+請至綠界商店後台取得目標環境的商店代號、HashKey 與 HashIV（stage 與 production 的憑證不同）。
 
-伺服器透過 stdio 走 MCP 協定，依你的 client 加入設定：
+### 搭配 Claude Code 使用
 
-### Claude Desktop
+透過 Claude CLI 加入伺服器：
 
-`~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）
-或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
-
-```json
-{
-  "mcpServers": {
-    "ecpay": {
-      "command": "uvx",
-      "args": ["mcp-ecpay"],
-      "env": {
-        "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv",
-        "ECPAY_PLATFORM_ID": ""
-      }
-    }
-  }
-}
+```bash
+claude mcp add --transport stdio ecpay -e ECPAY_ENV=stage -e ECPAY_MERCHANT_ID=your-merchant-id -e ECPAY_HASH_KEY=your-hash-key -e ECPAY_HASH_IV=your-hash-iv -- mcp-ecpay
 ```
 
-### Claude Code
-
-加入專案 `.mcp.json`：
+或是由原始碼 checkout 執行時，加入專案的 `.mcp.json`：
 
 ```json
 {
@@ -104,9 +77,9 @@ python mcp_server.py
       "env": {
         "PYTHONPATH": ".",
         "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv",
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv",
         "ECPAY_PLATFORM_ID": ""
       }
     }
@@ -114,7 +87,30 @@ python mcp_server.py
 }
 ```
 
-### Cursor
+### 搭配 Claude Desktop 使用
+
+`~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）
+或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）：
+
+```json
+{
+  "mcpServers": {
+    "ecpay": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
+      "env": {
+        "ECPAY_ENV": "stage",
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv",
+        "ECPAY_PLATFORM_ID": ""
+      }
+    }
+  }
+}
+```
+
+### 搭配 Cursor 使用
 
 `~/.cursor/mcp.json`：
 
@@ -123,12 +119,12 @@ python mcp_server.py
   "mcpServers": {
     "ecpay": {
       "command": "uvx",
-      "args": ["mcp-ecpay"],
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-ecpay.git", "mcp-ecpay"],
       "env": {
         "ECPAY_ENV": "stage",
-        "ECPAY_MERCHANT_ID": "your_merchant_id",
-        "ECPAY_HASH_KEY": "your_hash_key",
-        "ECPAY_HASH_IV": "your_hash_iv"
+        "ECPAY_MERCHANT_ID": "your-merchant-id",
+        "ECPAY_HASH_KEY": "your-hash-key",
+        "ECPAY_HASH_IV": "your-hash-iv"
       }
     }
   }
@@ -139,17 +135,23 @@ python mcp_server.py
 
 | 變數 | 效果 |
 |---|---|
-| `ECPAY_ENV` | `stage` 或 `prod`，控制使用哪個 base URL。 |
-| `ECPAY_MERCHANT_ID` | 每次 QueryTradeInfo request 都會帶上的 MerchantID。 |
-| `ECPAY_HASH_KEY` | 用來產生 request `CheckMacValue` 的 HashKey。 |
-| `ECPAY_HASH_IV` | 用來產生 request `CheckMacValue` 的 HashIV。 |
-| `ECPAY_PLATFORM_ID` | 可選的 PlatformID。 |
-| `ECPAY_HTTP_TIMEOUT_SECONDS` | HTTP timeout。 |
-| `ECPAY_RETRY_COUNT` | transient failure 的 retry 次數。 |
-| `ECPAY_RETRY_BACKOFF_SECONDS` | retry 間隔。 |
+| `ECPAY_ENV` | `stage` 或 `prod`，控制請求使用的 base URL。 |
+| `ECPAY_MERCHANT_ID` | 每次 QueryTradeInfo 請求都會帶上的商店代號。 |
+| `ECPAY_HASH_KEY` | 用來產生請求 `CheckMacValue` 的 HashKey。 |
+| `ECPAY_HASH_IV` | 用來產生請求 `CheckMacValue` 的 HashIV。 |
+| `ECPAY_PLATFORM_ID` | 選填，傳給綠界的平台代號。 |
+| `ECPAY_HTTP_TIMEOUT_SECONDS` | 請求的 HTTP 逾時秒數。 |
+| `ECPAY_RETRY_COUNT` | 暫時性失敗的重試次數。 |
+| `ECPAY_RETRY_BACKOFF_SECONDS` | 重試之間的間隔秒數。 |
 | `ECPAY_TEST_MERCHANT_TRADE_NO` | `scripts/auth/test_connection.py` 使用的測試交易編號。 |
 
-MCP server 是由 client 啟動的，不是從你的 shell 啟動；在 `~/.zshrc` 或 `~/.bashrc` export 的變數 **不會** 自動進到 server。請把變數放進 client config 的 `env` 區塊，改完後重啟 client。
+MCP 伺服器是由 MCP client 啟動，而不是由你的 shell 啟動；在 `~/.zshrc` 或 `~/.bashrc` 中 export 的變數**不會**傳給伺服器。請把變數放進 client 設定的 `env` 區塊，修改後重新啟動 client。
+
+## 工具（1）
+
+| 工具 | 說明 |
+|---|---|
+| `query_trade_info` | 依 `merchant_trade_no` 查詢綠界訂單狀態。可選填 `timestamp`、`platform_id` 與 `verify_response_checkmac`。回傳 `request`、`response`、`verification` 三個區塊。 |
 
 ## 工具使用範例
 
