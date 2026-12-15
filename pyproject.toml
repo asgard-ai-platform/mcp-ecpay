@@ -25,7 +25,7 @@ classifiers = [
   "Topic :: Office/Business :: Financial :: Point-Of-Sale",
 ]
 dependencies = [
-  "mcp>=1.0.0",
+  "mcp>=1.0.0,<2",
   "pydantic>=2.0.0",
   "python-dotenv>=1.0.0",
   "requests>=2.31.0",
